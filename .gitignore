@@ -1,0 +1,19 @@
+# Gradle and Android build outputs
+.gradle/
+build/
+app/build/
+
+# Android Studio / IntelliJ local files
+.idea/
+*.iml
+
+# Local machine configuration and secrets
+local.properties
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+

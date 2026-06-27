@@ -1,0 +1,14 @@
+# Copy this file to local.properties and fill in local values.
+# Never commit local.properties.
+
+# Android SDK path, for example:
+# sdk.dir=C\:\\Users\\YOUR_NAME\\AppData\\Local\\Android\\Sdk
+
+# OpenAI-compatible API settings used by the native Android AI helper.
+AI_API_KEY=
+AI_API_URL=https://api.openai.com/v1/chat/completions
+AI_MODEL=gpt-4o-mini
+
+# Optional web-dashboard key.
+GOOGLE_MAPS_API_KEY=
+

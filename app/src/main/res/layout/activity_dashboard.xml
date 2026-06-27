@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/dash_bg">
+
+    <!-- 主内容区（ViewFlipper 切换三个页面） -->
+    <ViewFlipper
+        android:id="@+id/viewFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ── 页面 0：仪表盘 ── -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- 时间 + 日期 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="24dp">
+
+                    <TextView
+                        android:id="@+id/tvTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00:00"
+                        android:textSize="80sp"
+                        android:textColor="@color/text_primary"
+                        android:fontFamily="sans-serif-thin"
+                        android:letterSpacing="0.05" />
+
+                    <TextView
+                        android:id="@+id/tvDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2026年4月10日 星期五"
+                        android:textSize="16sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+
+                <!-- 信息卡片行：车速 + 天气 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <!-- 车速卡片 -->
+                    <LinearLayout
+                        android:id="@+id/cardSpeed"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="10dp"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dash_card"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="车速"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_hint"
+                            android:letterSpacing="0.1" />
+
+                        <TextView
+                            android:id="@+id/tvSpeed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="52sp"
+                            android:textColor="@color/dash_speed_color"
+                            android:fontFamily="sans-serif-light"
+                            android:layout_marginTop="4dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="km/h"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_hint" />
+                    </LinearLayout>
+
+                    <!-- 天气卡片 -->
+                    <LinearLayout
+                        android:id="@+id/cardWeather"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="10dp"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dash_card"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="天气"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_hint"
+                            android:letterSpacing="0.1" />
+
+                        <TextView
+                            android:id="@+id/tvWeatherTemp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="--°"
+                            android:textSize="48sp"
+                            android:textColor="@color/dash_accent_yellow"
+                            android:fontFamily="sans-serif-light"
+                            android:layout_marginTop="4dp" />
+
+                        <TextView
+                            android:id="@+id/tvWeatherDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="获取中..."
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 音乐迷你卡片 -->
+                <LinearLayout
+                    android:id="@+id/cardMusic"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_dash_card"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/ivMusicCover"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_music_cover_placeholder"
+                        android:scaleType="centerCrop" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="14dp">
+
+                        <TextView
+                            android:id="@+id/tvMusicTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="未在播放"
+                            android:textSize="15sp"
+                            android:textColor="@color/text_primary"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/tvMusicArtist"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="--"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_hint"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btnMusicPrev"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@android:drawable/ic_media_previous"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:tint="@color/text_secondary" />
+
+                    <ImageButton
+                        android:id="@+id/btnMusicPlay"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@android:drawable/ic_media_pause"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:tint="@color/colorAccent"
+                        android:layout_marginHorizontal="4dp" />
+
+                    <ImageButton
+                        android:id="@+id/btnMusicNext"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@android:drawable/ic_media_next"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:tint="@color/text_secondary" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ── 页面 1：AI 助手（占位，Step 2 填充） ── -->
+        <FrameLayout
+            android:id="@+id/pageAi"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/dash_bg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="AI 助手"
+                android:textSize="20sp"
+                android:textColor="@color/text_secondary" />
+        </FrameLayout>
+
+        <!-- ── 页面 2：音乐（占位，Step 3 填充） ── -->
+        <FrameLayout
+            android:id="@+id/pageMusic"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/dash_bg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="音乐"
+                android:textSize="20sp"
+                android:textColor="@color/text_secondary" />
+        </FrameLayout>
+
+    </ViewFlipper>
+
+    <!-- 底部 Tab 栏 -->
+    <LinearLayout
+        android:id="@+id/tabBar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:background="@color/tab_bg"
+        android:weightSum="3">
+
+        <LinearLayout
+            android:id="@+id/tabDashboard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/iconDashboard"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_tab_dashboard"
+                android:tint="@color/tab_selected" />
+
+            <TextView
+                android:id="@+id/labelDashboard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="仪表盘"
+                android:textSize="10sp"
+                android:textColor="@color/tab_selected"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabAi"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/iconAi"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_tab_ai"
+                android:tint="@color/tab_unselected" />
+
+            <TextView
+                android:id="@+id/labelAi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AI 助手"
+                android:textSize="10sp"
+                android:textColor="@color/tab_unselected"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabMusic"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/iconMusic"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_tab_music"
+                android:tint="@color/tab_unselected" />
+
+            <TextView
+                android:id="@+id/labelMusic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="音乐"
+                android:textSize="10sp"
+                android:textColor="@color/tab_unselected"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

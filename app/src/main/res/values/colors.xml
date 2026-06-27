@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主色 -->
+    <color name="colorPrimary">#7C3AED</color>
+    <color name="colorPrimaryDark">#4F46E5</color>
+    <color name="colorAccent">#A78BFA</color>
+
+    <!-- 深色背景 -->
+    <color name="dash_bg">#0D0D1A</color>
+    <color name="dash_card_bg">#CC1A1A2E</color>
+    <color name="dash_card_border">#60A78BFA</color>
+
+    <!-- 玻璃卡片 -->
+    <color name="glass_bg">#CC1A1A2E</color>
+    <color name="glass_border_top">#60A78BFA</color>
+    <color name="glass_border_bottom">#20A78BFA</color>
+    <color name="glass_highlight">#30A78BFA</color>
+
+    <!-- 文字 -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#CCE2E8F0</color>
+    <color name="text_hint">#80E2E8F0</color>
+
+    <!-- 麦克风按钮 -->
+    <color name="mic_blue_start">#FF7C3AED</color>
+    <color name="mic_blue_end">#FF4F46E5</color>
+    <color name="mic_blue_pressed">#FF5B21B6</color>
+
+    <!-- 脉冲动画 -->
+    <color name="pulse_ring">#807C3AED</color>
+    <color name="dot_indicator">#A78BFA</color>
+
+    <!-- 仪表盘强调色 -->
+    <color name="dash_speed_color">#FFF0F0FF</color>
+    <color name="dash_accent_green">#FF10B981</color>
+    <color name="dash_accent_yellow">#FFFBBF24</color>
+
+    <!-- Tab 栏 -->
+    <color name="tab_selected">#A78BFA</color>
+    <color name="tab_unselected">#60E2E8F0</color>
+    <color name="tab_bg">#E61A1A2E</color>
+</resources>

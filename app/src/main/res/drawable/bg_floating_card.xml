@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 底部阴影（增加悬浮感） -->
+    <item
+        android:left="4dp"
+        android:top="6dp"
+        android:right="-4dp"
+        android:bottom="-6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#28000000" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- 外描边（紫色半透明，模拟玻璃折射高光） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="#60A78BFA"
+                android:centerColor="#20A78BFA"
+                android:endColor="#08A78BFA"
+                android:type="linear" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- 主体深色半透明填充 -->
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#CC1A1A2E" />
+            <corners android:radius="23dp" />
+        </shape>
+    </item>
+
+    <!-- 顶部微弱高光（模拟玻璃顶部反光） -->
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#18FFFFFF"
+                android:centerColor="#08FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:type="linear" />
+            <corners android:radius="23dp" />
+        </shape>
+    </item>
+
+</layer-list>
